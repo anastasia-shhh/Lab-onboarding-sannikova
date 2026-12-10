@@ -4,19 +4,19 @@ set score=0
 set correct=0
 set total=3
 
-echo === Модуль инспекции кода (Скрипты ИБ и администрирования) ===
+echo === Модуль инспекции кода ^(Скрипты ИБ и администрирования^) ===
 echo.
 
-echo Фрагмент 1 (Скрипт опроса статуса агентов на 50 ПК):
-echo 10: def check_endpoints(hosts):
-echo 11:     log_file = open("av_audit.log", "w")
+echo Фрагмент 1 ^(Скрипт опроса статуса агентов на 50 ПК^):
+echo 10: def check_endpoints^(hosts^):
+echo 11:     log_file = open^("av_audit.log", "w"^)
 echo 12:     for host in hosts:
-echo 13:         log_file.write(f"{host}: OK\n")
+echo 13:         log_file.write^(f"{host}: OK\n"^)
 echo 14:     return True
 echo.
 echo Какой дефект здесь скрыт?
 echo 1. Магическое число
-echo 2. Утечка ресурса (файл не закрыт через close или with)
+echo 2. Утечка ресурса ^(файл не закрыт через close или with^)
 echo 3. Неинициализированная переменная
 choice /c 123 /n
 if "%errorlevel%"=="2" (
@@ -29,10 +29,10 @@ if "%errorlevel%"=="2" (
 )
 echo.
 
-echo Фрагмент 2 (Проверка порога заражений в сети):
-echo 20: def alert_admin(infected_count):
+echo Фрагмент 2 ^(Проверка порога заражений в сети^):
+echo 20: def alert_admin^(infected_count^):
 echo 21:     if infected_count ^> 5:
-echo 22:         send_urgent_alert()
+echo 22:         send_urgent_alert^(^)
 echo 23:     status = "checked"
 echo 24:     return True
 echo.
@@ -51,10 +51,10 @@ if "%errorlevel%"=="3" (
 )
 echo.
 
-echo Фрагмент 3 (Запуск удалённого сканирования через API сервера управления):
-echo 30: def start_full_scan(api_client, group_id):
-echo 31:     response = api_client.post(f"/groups/{group_id}/scan")
-echo 32:     return response.json()["task_id"]
+echo Фрагмент 3 ^(Запуск удалённого сканирования через API сервера управления^):
+echo 30: def start_full_scan^(api_client, group_id^):
+echo 31:     response = api_client.post^(f"/groups/{group_id}/scan"^)
+echo 32:     return response.json^(^)["task_id"]
 echo.
 echo Какой дефект здесь скрыт?
 echo 1. Отсутствие обработки ошибок ^(нет проверки статуса ответа и try/except^)
@@ -91,4 +91,3 @@ if %percentage% geq 80 (
 echo Уровень ревьюера: %reviewer_level%
 echo.
 pause
-
